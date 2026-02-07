@@ -2,28 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <title>ShopEase — Modern Ecommerce</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShopEase — Ecommerce</title>
-
-  <!-- Performance: preconnect to image CDN -->
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="dns-prefetch" href="https://images.unsplash.com">
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1580894894513-5f5f3d5857af?q=80&w=900&auto=format&fit=crop">
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      background:
+        linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.7)),
+        url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+    }
+
+    /* CARDS */
+    .card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+    .card img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .price {
+      color: #0d6efd;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-weight: 800;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: #fff;
+    }
+
+    footer {
+      background: #111;
+    }
+  </style>
 </head>
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg bg-white border-bottom">
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold" href="#">ShopEase</a>
-
     <div class="ms-auto position-relative">
       <i class="bi bi-cart-fill fs-4"></i>
       <span id="cartCount" class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
@@ -34,29 +80,44 @@
 <!-- HERO -->
 <header class="hero text-white text-center">
   <div class="container">
-    <h1 class="fw-bold">Modern Ecommerce Experience</h1>
-    <p class="lead">Clean products. Fast delivery. Secure checkout.</p>
-    <a href="#products" class="btn btn-light btn-lg mt-3">Shop Now</a>
+    <span class="badge bg-warning text-dark mb-3">New Collection 2026</span>
+    <h1 class="display-4 fw-bold mt-3">Shop Smarter. Live Better.</h1>
+    <p class="lead mt-3">Premium products for modern living</p>
+    <a href="#products" class="btn btn-primary btn-lg mt-3">Shop Now</a>
   </div>
 </header>
+
+<!-- CATEGORIES -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Shop by Category</h2>
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3"><div class="card p-4"><i class="bi bi-headphones fs-1 text-primary"></i><h6 class="mt-2">Electronics</h6></div></div>
+      <div class="col-6 col-md-3"><div class="card p-4"><i class="bi bi-house fs-1 text-success"></i><h6 class="mt-2">Home</h6></div></div>
+      <div class="col-6 col-md-3"><div class="card p-4"><i class="bi bi-bag fs-1 text-warning"></i><h6 class="mt-2">Lifestyle</h6></div></div>
+      <div class="col-6 col-md-3"><div class="card p-4"><i class="bi bi-globe fs-1 text-danger"></i><h6 class="mt-2">Travel</h6></div></div>
+    </div>
+  </div>
+</section>
 
 <!-- PRODUCTS -->
 <section id="products" class="py-5 bg-light">
   <div class="container">
-    <h2 class="mb-4 text-center">Featured Products</h2>
+    <h2 class="section-title text-center mb-4">Featured Products</h2>
 
     <div class="row g-4">
 
-      <!-- PRODUCT CARD TEMPLATE -->
+      <!-- 12 PRODUCTS -->
+      <!-- Product template repeated -->
+
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://plus.unsplash.com/premium_photo-1678099940967-73fe30680949?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aGVhZHBob25lc3xlbnwwfHwwfHx8MA%3D%3D" class="card-img-top" alt="Headphones" loading="eager" decoding="async" width="400" height="220">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80">
           <div class="card-body d-flex flex-column">
             <h6>Comfort Headphones</h6>
-            <small class="text-muted">by SoundPro</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$79</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <small class="text-muted">SoundPro</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$79</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -64,13 +125,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSveGSv8uXgS0Vk0qPhEthc-0y-nWe6exhzXQ&s" class="card-img-top" alt="Watch" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80">
           <div class="card-body d-flex flex-column">
             <h6>Classic Watch</h6>
-            <small class="text-muted">by TimeCo</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$129</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <small class="text-muted">TimeCo</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$129</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -78,13 +138,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1AVq607_ZA99ykLLhEWGD1aAzaDH-hba7sg&s" class="card-img-top" alt="Throw" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80">
           <div class="card-body d-flex flex-column">
-            <h6>Cozy Throw</h6>
-            <small class="text-muted">by HomeSoft</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$45</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <h6>Minimal Lamp</h6>
+            <small class="text-muted">BrightHome</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$59</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -92,13 +151,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4BlEl3GPLZJDYzori7N68foLFx1dtej_2gw&s" class="card-img-top" alt="Lamp" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://images.unsplash.com/photo-1582582621959-48d27397dc69?auto=format&fit=crop&w=800&q=80">
           <div class="card-body d-flex flex-column">
-            <h6>Sleek Lamp</h6>
-            <small class="text-muted">by BrightHome</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$59</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <h6>Cozy Blanket</h6>
+            <small class="text-muted">HomeSoft</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$45</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -106,13 +164,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPAfNdBx9W65kiJ8T92lWRM5i_2aJelrtKhQ&s" class="card-img-top" alt="Mug" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80">
           <div class="card-body d-flex flex-column">
-            <h6>Everyday Mug</h6>
-            <small class="text-muted">by Kitchenly</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$18</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <h6>Leather Backpack</h6>
+            <small class="text-muted">Trekker</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$89</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -120,13 +177,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSvj1-yopy6XQiAFUqVeAnNf7FYuFZvWjxdw&s" class="card-img-top" alt="Charger" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSvj1-yopy6XQiAFUqVeAnNf7FYuFZvWjxdw&s">
           <div class="card-body d-flex flex-column">
             <h6>Wireless Charger</h6>
-            <small class="text-muted">by ChargeX</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$29</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <small class="text-muted">ChargeX</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$29</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -134,13 +190,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn3WRU0_kKsRsdJgIfsIFL0sFVqjqWrvcKSg&s" class="card-img-top" alt="Soap" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn3WRU0_kKsRsdJgIfsIFL0sFVqjqWrvcKSg&s">
           <div class="card-body d-flex flex-column">
             <h6>Organic Soap</h6>
-            <small class="text-muted">by PureFarm</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$9</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <small class="text-muted">ChargeX</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$9</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -148,13 +203,12 @@
 
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100">
-          <img src="https://img.lazcdn.com/g/ff/kf/Sf23a5523ee3e4ac0a88296c54e830b9fa.jpg_720x720q80.jpg" class="card-img-top" alt="Backpack" loading="lazy" decoding="async" width="400" height="220">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPAfNdBx9W65kiJ8T92lWRM5i_2aJelrtKhQ&s">
           <div class="card-body d-flex flex-column">
-            <h6>Travel Backpack</h6>
-            <small class="text-muted">by Trekker</small>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <strong>$89</strong>
-              <button class="btn btn-sm btn-primary addCart">Add</button>
+            <h6>EveryDay Mug</h6>
+            <small class="text-muted">ChargeX</small>
+            <div class="mt-auto d-flex justify-content-between">
+              <span class="price">$19</span><button class="btn btn-sm btn-primary addCart">Add</button>
             </div>
           </div>
         </div>
@@ -164,12 +218,60 @@
   </div>
 </section>
 
+<!-- FEATURES -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <i class="bi bi-truck fs-1 text-primary"></i>
+        <h5 class="mt-2">Fast Delivery</h5>
+        <p class="text-muted">48-hour shipping nationwide</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-shield-check fs-1 text-success"></i>
+        <h5 class="mt-2">Secure Payments</h5>
+        <p class="text-muted">100% protected checkout</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-star fs-1 text-warning"></i>
+        <h5 class="mt-2">Top Quality</h5>
+        <p class="text-muted">Premium curated products</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold">Subscribe to Our Newsletter</h2>
+    <p class="mb-4">Get deals & updates directly in your inbox</p>
+    <form class="row justify-content-center g-2">
+      <div class="col-md-4 col-8">
+        <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+      </div>
+      <div class="col-md-2 col-4">
+        <button class="btn btn-dark btn-lg w-100">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- FOOTER -->
-<footer class="bg-dark text-white text-center py-3">
-  <small>© 2026 ShopEase</small>
+<footer class="text-white text-center py-4">
+  <p class="mb-0">© 2026 ShopEase. All rights reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/script.js"></script>
+<script>
+  let count = 0;
+  document.querySelectorAll('.addCart').forEach(btn => {
+    btn.onclick = () => {
+      count++;
+      document.getElementById('cartCount').innerText = count;
+    };
+  });
+</script>
+
 </body>
 </html>
